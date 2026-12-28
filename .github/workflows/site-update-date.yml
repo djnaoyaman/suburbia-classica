@@ -18,6 +18,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/site-update-date.py --check
+      - run: node tests/mina-measure.cjs
       - run: npm install --no-save --ignore-scripts --package-lock=false playwright@1.58.2
       - run: npx playwright install --with-deps chromium
       - run: node tests/site-update-browser.cjs

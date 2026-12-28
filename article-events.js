@@ -1,1 +1,6 @@
-(()=>{if(window.ClassicaArticleAnalytics)return;function track(name){try{if(location.hostname!=='djnaoyaman.github.io'||typeof window.gtag!=='function')return;const p={send_to:'G-FM0LBF65WC',transport_type:'beacon'};const id=location.pathname.match(/\/songs\/([a-z0-9-]+)\.html$/i)?.[1];if(id)p.item_id=id;if(name==='share')p.method='copy';window.gtag('event',name,p);}catch{}}window.ClassicaArticleAnalytics={track};if(/\/songs\/(?!index)[^/]+\.html$/.test(location.pathname))track('music_article_view');})();
+// Keep the public share control compatible with the consent-based loader.
+window.ClassicaArticleAnalytics = {
+  track(name) {
+    if (name === 'share') window.minaTrack?.('share',{method:'copy'});
+  }
+};

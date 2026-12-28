@@ -27,7 +27,7 @@ for p in set(paths):
     assert not p.startswith('/') and '..' not in Path(p).parts
     expected[p]=hashlib.sha256((root/p).read_bytes()).digest()
 def match(p):
-    url=prefix+quote(p.removesuffix('index.html') if Path(p).name=='index.html' else p)
+    url=prefix+quote(p.removesuffix('index.html') if p=='index.html' else p)
     try:
         with urlopen(Request(url,headers={'Cache-Control':'no-cache','User-Agent':'MINA-publication-check/2'}),timeout=12) as result:
             return result.status==200 and result.url==url and hashlib.sha256(result.read()).digest()==expected[p]

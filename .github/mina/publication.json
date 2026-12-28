@@ -47,7 +47,8 @@
     "robots.txt",
     "og-image.png",
     "favicon.svg",
-    "playback-seek.js"
+    "playback-seek.js",
+    "songs/index.html"
   ],
   "build_commands": [
     [
@@ -78,7 +79,8 @@
     "robots.txt",
     "og-image.png",
     "favicon.svg",
-    "playback-seek.js"
+    "playback-seek.js",
+    "songs/index.html"
   ],
   "required_repo_files": [
     "index.html",

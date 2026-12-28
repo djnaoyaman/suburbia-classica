@@ -55,7 +55,7 @@ print('Policy and targeted checks passed',level,len(plan['html']),len(plan['imag
 
 
 assert not old.keys()-all_paths.keys(), 'Published file or source removed'
-songs=[p for p in paths if p.startswith('songs/') and p.endswith('.html')]
+songs=[p for p in paths if p!='songs/index.html' and p.startswith('songs/') and p.endswith('.html')]
 assert len(songs)>=74
 assert read(base,'mina-consent.css')==read('HEAD','mina-consent.css')
 print('Retained',len(songs),'song pages')

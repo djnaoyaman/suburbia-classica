@@ -15,7 +15,8 @@ fs.writeFileSync(process.argv[1],data)
 """,str(songs)],check=True)
     ids=[s['id'] for s in json.loads(songs.read_text())]
     assert len(ids)==len(set(ids)) and len(ids)>=74
-    assert set(ids)=={p.stem for p in Path('songs').glob('*.html')}
+    assert 'index' not in ids
+    assert set(ids)|{'index'}=={p.stem for p in Path('songs').glob('*.html')}
     subprocess.run(['python3','build-impressive-catalog.py',str(songs)],check=True)
 date=json.loads(Path('site-update.json').read_text())['date']
 subprocess.run(['python3','scripts/site-update-date.py','--date',date],check=True)

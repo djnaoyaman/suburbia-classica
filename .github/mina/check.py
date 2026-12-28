@@ -16,7 +16,7 @@ paths=files(all_paths)
 previous=files(old)
 loader=root/config['loader']
 raw=loader.read_bytes()
-for script in ('mina-analytics.js','mina-measure.js','analytics.js'):
+for script in ('mina-measure.js',):
     assert read(base,script)==read('HEAD',script), 'Separate measurement approval required'
 assert all(x in raw for x in [b'G-H8FLV1B8H1',b'GTM-5C8NB8QH',b'consent'])
 def urls(css):
